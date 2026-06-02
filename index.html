@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vivado Licensing Options — X410 / RFNoC Development</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 28px 60px;
+    color: #1a1a1a;
+    line-height: 1.55;
+    background: #fafafa;
+  }
+  h1 {
+    font-size: 26px;
+    color: #b71c1c;
+    border-bottom: 3px solid #b71c1c;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+  }
+  .subtitle { color: #555; font-size: 14px; margin-top: 6px; margin-bottom: 28px; }
+  h2 {
+    font-size: 19px;
+    color: #1a237e;
+    margin-top: 38px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+  }
+  h3 { font-size: 15px; color: #333; margin-top: 22px; margin-bottom: 6px; }
+  .callout {
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  .key { background: #fff8e1; border-left: 5px solid #f9a825; }
+  .ok  { background: #e8f5e9; border-left: 5px solid #2e7d32; }
+  .warn{ background: #ffebee; border-left: 5px solid #c62828; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 14px 0 8px;
+    font-size: 13.5px;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  th {
+    background: #1a237e;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f7f7fa; }
+  .yes   { color: #2e7d32; font-weight: 700; }
+  .no    { color: #c62828; font-weight: 700; }
+  .maybe { color: #ef6c00; font-weight: 700; }
+  .price { font-weight: 700; color: #1a237e; white-space: nowrap; }
+  ol li, ul li { margin-bottom: 6px; }
+  .footnote { font-size: 12px; color: #666; margin-top: 6px; font-style: italic; }
+  .pill {
+    display: inline-block;
+    background: #1a237e;
+    color: white;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<h1>Vivado Licensing — Options for X410 / RFNoC Development</h1>
+<div class="subtitle">Prepared for leadership review. Pricing and tier names reflect AMD's 2026.1 licensing reorganization.</div>
+
+<div class="callout key">
+  <strong>The constraint we're working under:</strong> The USRP X410 is built around AMD's Zynq UltraScale+ <strong>RFSoC ZU28DR</strong>. RFSoC devices are <strong>not supported by the free Vivado tier</strong>. To produce bitfiles for the X410 we need Vivado ML <strong>Enterprise</strong> (or its equivalent under AMD's new 2026.1 tiering). This is a hard device-support requirement, not a feature preference.
+</div>
+
+<h2>1. License tiers at a glance</h2>
+
+<table>
+  <tr>
+    <th>Tier</th>
+    <th>Price</th>
+    <th>License model</th>
+    <th>Supports X410 RFSoC?</th>
+    <th>OS support</th>
+    <th>Best for</th>
+  </tr>
+  <tr>
+    <td><strong>BASIC</strong><span class="pill">Free</span><br><span class="footnote">formerly Standard / WebPACK</span></td>
+    <td class="price">$0</td>
+    <td>Free download</td>
+    <td class="no">No</td>
+    <td>Windows only<br><span class="footnote">Linux dropped in 2026.1</span></td>
+    <td>Hobbyist / entry-level devices (Artix, Spartan, Zynq-7000)</td>
+  </tr>
+  <tr>
+    <td><strong>CORE</strong></td>
+    <td class="price">~$1,200–$1,800 / yr</td>
+    <td>Annual subscription</td>
+    <td class="no">No (not for RFSoC)</td>
+    <td>Windows + Linux</td>
+    <td>Mid-range device work; cheapest path to Linux support</td>
+  </tr>
+  <tr>
+    <td><strong>PRO</strong></td>
+    <td class="price">Annual (price not public)</td>
+    <td>Annual subscription</td>
+    <td class="maybe">Confirm with AMD sales</td>
+    <td>Windows + Linux</td>
+    <td>SMBs needing broader device coverage but not full Enterprise</td>
+  </tr>
+  <tr>
+    <td><strong>ENTERPRISE</strong> <span class="pill">our target</span></td>
+    <td class="price">from $4,395</td>
+    <td>Perpetual — node-locked or floating</td>
+    <td class="yes">Yes — all devices, including RFSoC</td>
+    <td>Windows + Linux</td>
+    <td>Production FPGA development — what we actually need</td>
+  </tr>
+  <tr>
+    <td><strong>GOLD</strong></td>
+    <td class="price">Above Enterprise (quote)</td>
+    <td>Perpetual + premium support</td>
+    <td class="yes">Yes — all devices, top support tier</td>
+    <td>Windows + Linux</td>
+    <td>Companies running many concurrent FPGA projects</td>
+  </tr>
+  <tr>
+    <td><strong>Evaluation</strong></td>
+    <td class="price">Free</td>
+    <td>60-day, one-time grant per user</td>
+    <td class="yes">Yes — full Enterprise feature set</td>
+    <td>Windows + Linux</td>
+    <td>Initial bring-up, proof-of-concept, pre-purchase validation</td>
+  </tr>
+</table>
+
+<div class="footnote">Note: CORE / PRO tiers are new under the 2026.1 model; AMD has not published a full device-support matrix for them yet, so RFSoC coverage in those tiers should be confirmed by sales before purchase. Conservative read is that only ENTERPRISE/GOLD guarantee RFSoC support.</div>
+
+<h2>2. Within Enterprise — sub-options to choose between</h2>
+
+<table>
+  <tr>
+    <th>Option</th>
+    <th>How it works</th>
+    <th>Cost implication</th>
+    <th>When it makes sense</th>
+  </tr>
+  <tr>
+    <td><strong>Node-locked, perpetual</strong></td>
+    <td>Tied by MAC address to one machine; cannot be moved. Use indefinitely.</td>
+    <td>Lowest entry: ~$4,395</td>
+    <td>One primary FPGA engineer with a stable workstation</td>
+  </tr>
+  <tr>
+    <td><strong>Floating, perpetual</strong></td>
+    <td>License server on the network checks out a seat per active user.</td>
+    <td>Higher per-seat (~2× node-locked, varies)</td>
+    <td>More than one engineer will run Vivado, even occasionally</td>
+  </tr>
+  <tr>
+    <td><strong>Term / subscription</strong></td>
+    <td>Same feature set, billed annually instead of one-time.</td>
+    <td>Lower year-1 cash, higher long-run total</td>
+    <td>If we want to defer the capital expense or hedge against project changes</td>
+  </tr>
+</table>
+
+<h2>3. Lower-cost paths worth pursuing before purchasing</h2>
+
+<div class="callout ok">
+  <strong>Path A — Start with the 60-day Enterprise evaluation.</strong> Free, full feature set, all devices. I can use it to stand up the testbench harness, build the first RFNoC OOT block, and verify the toolchain end-to-end on the X410 before we spend anything. Buys roughly two months of de-risking.
+</div>
+
+<div class="callout ok">
+  <strong>Path B — AMD University Program (AUP).</strong> Faculty and research groups at universities can request Vivado Enterprise license donations through AUP for teaching and research. If any part of our work has an academic collaboration angle (a sponsoring lab, a joint research arrangement, a Rutgers connection), an AUP donation could provide Enterprise licenses at no cost. Requires a faculty sponsor; reviewed quarterly.
+</div>
+
+<div class="callout ok">
+  <strong>Path C — Direct conversation with AMD sales.</strong> AMD has historically had startup / small-business arrangements that aren't published on the public site. Given that the X410 itself is a notable AMD ecosystem device, framing the project as "custom DSP on the X410 RFSoC" is exactly the kind of use case their sales team is set up to engage with — worth a discovery call before we settle on list pricing.
+</div>
+
+<div class="callout warn">
+  <strong>Gotcha to flag — Linux free-tier removal.</strong> As of Vivado 2026.1, AMD removed Linux support from the free BASIC tier. RFNoC builds, CI, and most FPGA development environments are Linux-based. Practically this means: any engineer touching Vivado on Linux needs a paid seat (CORE at minimum, Enterprise for our device). This affects how we plan the team's environment.
+</div>
+
+<h2>4. What I'd recommend asking leadership to approve</h2>
+
+<ol>
+  <li><strong>Immediately, no cost:</strong> Approval for me to register and pull the <em>60-day Enterprise evaluation license</em>. This lets me start the verification-harness work and validate the X410 toolchain without committing budget.</li>
+  <li><strong>Within ~30 days:</strong> A procurement decision on the long-term license. Three realistic options:
+    <ul>
+      <li>Enterprise <em>node-locked, perpetual</em> — single seat, ~$4,395, simplest path.</li>
+      <li>Enterprise <em>floating</em> — multi-seat, higher cost, if other engineers will also touch Vivado.</li>
+      <li>AUP donation request — free if an academic affiliation is available; takes a quarterly cycle to land.</li>
+    </ul>
+  </li>
+  <li><strong>Pre-decision item:</strong> Confirm whether our dev environment will be Linux (assumed yes for RFNoC) — this rules out any free-tier seats for the team.</li>
+  <li><strong>Optional:</strong> A discovery call with AMD sales before purchase to see whether they'll offer startup pricing on Enterprise.</li>
+</ol>
+
+<h2>5. Cost summary for the leadership ask</h2>
+
+<table>
+  <tr>
+    <th>Scenario</th>
+    <th>Year-1 cost</th>
+    <th>Ongoing cost</th>
+    <th>Risk profile</th>
+  </tr>
+  <tr>
+    <td>Evaluation only (60 days)</td>
+    <td class="price">$0</td>
+    <td>—</td>
+    <td>Buys 2 months only; cannot ship</td>
+  </tr>
+  <tr>
+    <td>Enterprise node-locked perpetual (1 seat)</td>
+    <td class="price">~$4,395</td>
+    <td>Optional annual maintenance (~15–20%)</td>
+    <td>Lowest cost path to a real license</td>
+  </tr>
+  <tr>
+    <td>Enterprise floating perpetual (1 concurrent seat)</td>
+    <td class="price">~$7,000–$9,000 (est.)</td>
+    <td>Optional annual maintenance</td>
+    <td>Flexible for multi-engineer use</td>
+  </tr>
+  <tr>
+    <td>AUP donation (if approved)</td>
+    <td class="price">$0</td>
+    <td>$0</td>
+    <td>Requires academic sponsor; quarterly review</td>
+  </tr>
+</table>
+
+<div class="footnote">All paid pricing reflects publicly listed Enterprise floor prices and rough estimates for floating-license uplift; final numbers come from an AMD quote.</div>
+
+<h2>6. Source references</h2>
+<ul>
+  <li>AMD — Vivado Licensing Options page</li>
+  <li>AMD — Vivado Buy page (Standard &amp; Enterprise)</li>
+  <li>AMD — Vivado 2026.1 release notes &amp; licensing changes</li>
+  <li>AMD University Program — Donation Program</li>
+  <li>PCBSync — Vivado WebPACK vs Standard vs Enterprise comparison</li>
+  <li>Ettus Knowledge Base — USRP X410 / RFNoC build requirements</li>
+</ul>
+
+</body>
+</html>
